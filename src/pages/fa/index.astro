@@ -3,7 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import ExperienceRow from "@/components/ExperienceRow.astro";
-import { getExperiences, getFeaturedProjects, getProjects } from "@/lib/career";
+import { displayNumber, getExperiences, getFeaturedProjects, getProjects } from "@/lib/career";
 
 const experiences = getExperiences("fa");
 const featuredProjects = getFeaturedProjects("fa");
@@ -18,7 +18,7 @@ const featuredProjects = getFeaturedProjects("fa");
         <span>دستیار هوش مصنوعی.</span>
       </h1>
       <p class="hero-intro">
-        نزدیک به دو دهه در توسعه نرم‌افزار، معماری فرانت‌اند و رهبری فنی تجربه دارم. نزدیک به یک سال است که با دستیارهای کدنویسی هوش مصنوعی نرم‌افزار می‌سازم؛ از تحلیل نیازمندی‌ها تا پیاده‌سازی، تست و بازبینی کد.
+        نزدیک به دو دهه در توسعه نرم‌افزار، معماری فرانت‌اند و رهبری فنی تجربه دارم. در ادامهٔ این مسیر، دستیارهای کدنویسی هوش مصنوعی را وارد فرایند کارم کرده‌ام؛ از تحلیل نیازمندی‌ها تا پیاده‌سازی، تست و بازبینی کد.
       </p>
       <div class="hero-actions">
         <a class="button button-primary" href="/fa/projects">مشاهده پروژه‌ها</a>
@@ -35,19 +35,19 @@ const featuredProjects = getFeaturedProjects("fa");
       </div>
       <ol>
         <li>
-          <span>01</span>
+          <span>۰۱</span>
           <strong>طراحی فرایند کار با دستیار کدنویسی</strong>
         </li>
         <li>
-          <span>02</span>
+          <span>۰۲</span>
           <strong>تحلیل نیازمندی‌ها</strong>
         </li>
         <li>
-          <span>03</span>
+          <span>۰۳</span>
           <strong>معماری فرانت‌اند</strong>
         </li>
         <li>
-          <span>04</span>
+          <span>۰۴</span>
           <strong>تست و بازبینی کد</strong>
         </li>
       </ol>
@@ -57,8 +57,8 @@ const featuredProjects = getFeaturedProjects("fa");
   <section class="stats-band">
     <div class="shell stats-grid">
       <div><strong>نزدیک به دو دهه</strong><span>تجربه در توسعه نرم‌افزار</span></div>
-      <div><strong>{experiences.length}</strong><span>تجربه حرفه‌ای</span></div>
-      <div><strong>{getProjects("fa").length}</strong><span>پروژه منتخب</span></div>
+      <div><strong>{displayNumber(experiences.length, "fa")}</strong><span>تجربه حرفه‌ای</span></div>
+      <div><strong>{displayNumber(getProjects("fa").length, "fa")}</strong><span>پروژه منتخب</span></div>
     </div>
   </section>
 

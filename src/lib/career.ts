@@ -50,6 +50,11 @@ const featuredProjectSlugs = [
 
 export type Locale = "en" | "fa";
 
+export function displayNumber(value: string | number, locale: Locale = "en") {
+  const text = String(value);
+  return locale === "fa" ? text.replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]) : text;
+}
+
 function readMarkdown(relativePath: string, locale: Locale = "en") {
   return readFileSync(path.join(contentRoot, locale === "fa" ? "fa" : "", relativePath), "utf8");
 }
@@ -73,7 +78,12 @@ function rewriteLinks(markdown: string, locale: Locale) {
 function render(markdown: string, locale: Locale) {
   return marked.parse(rewriteLinks(markdown, locale), {
     gfm: true,
-    breaks: false
+    breaks: false,
+    walkTokens(token) {
+      if (locale === "fa" && token.type === "text" && !/https?:\/\/|@/.test(token.text)) {
+        token.text = token.text.replace(/(?<![A-Za-z0-9])\d+(?![A-Za-z0-9])/g, number => displayNumber(number, locale));
+      }
+    }
   }) as string;
 }
 
@@ -134,7 +144,7 @@ function toEntry(directory: "experience" | "projects", slug: string, locale: Loc
     html: render(markdown, locale),
     role: fieldFrom(markdown, locale === "fa" ? "سمت" : "Role"),
     employmentType: fieldFrom(markdown, locale === "fa" ? "نوع همکاری" : "Employment Type"),
-    duration: fieldFrom(markdown, locale === "fa" ? "بازه زمانی" : "Duration"),
+    duration: displayNumber(fieldFrom(markdown, locale === "fa" ? "بازه زمانی" : "Duration") ?? "", locale),
     stack: stackFrom(markdown)
   };
 }
