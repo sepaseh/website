@@ -7,10 +7,10 @@ const downloads = path.join(root, "public/downloads");
 const repository = process.env.CAREER_REPOSITORY ?? "sepaseh/career";
 const ref = process.env.CAREER_REF ?? "main";
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "sepaseh-website-build" };
-const documents = new Set(["README.md", "about.md", "resume.md", "skills.md", "education.md"]);
+const documents = new Set(["README.md", "about.md", "resume-software-engineer.md", "skills.md", "education.md"]);
 function wanted(file) {
   const localized = file.replace(/^fa\//, "");
-  return file.endsWith(".md") && (documents.has(localized) || localized.startsWith("experience/") || localized.startsWith("projects/")) || /^output\/pdf\/mahdi-sepaseh-resume-ats-(en|fa)\.pdf$/.test(file);
+  return file.endsWith(".md") && (documents.has(localized) || localized.startsWith("experience/") || localized.startsWith("projects/")) || /^output\/pdf\/mahdi-sepaseh-resume-software-engineer-(en|fa)\.pdf$/.test(file);
 }
 async function fetchResource(url) {
   const response = await fetch(url, { headers });
@@ -28,8 +28,12 @@ try {
     const tree = await (await fetchResource(`https://api.github.com/repos/${repository}/git/trees/${encodeURIComponent(ref)}?recursive=1`)).json();
     files = tree.tree.filter(item => item.type === "blob" && wanted(item.path)).map(item => item.path);
   }
-  for (const language of ["", "fa/"]) for (const name of ["about.md", "resume.md", "skills.md", "education.md", "experience/bitwatt.md", "projects/multi-signature-crypto-wallet-ecosystem.md"]) {
+  for (const language of ["", "fa/"]) for (const name of ["about.md", "resume-software-engineer.md", "skills.md", "education.md", "experience/bitwatt.md", "projects/multi-signature-crypto-wallet-ecosystem.md"]) {
     if (!files.includes(language + name)) throw new Error(`Missing required content: ${language}${name}`);
+  }
+  for (const role of ["software-engineer"]) for (const language of ["en", "fa"]) {
+    const pdf = `output/pdf/mahdi-sepaseh-resume-${role}-${language}.pdf`;
+    if (!files.includes(pdf)) throw new Error(`Missing required resume PDF: ${pdf}`);
   }
   await mkdir(staged, { recursive: true });
   await Promise.all(files.map(async file => {

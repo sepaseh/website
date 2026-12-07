@@ -42,8 +42,8 @@ const projectOrder = [
 ];
 
 const featuredProjectSlugs = [
-  "multi-signature-crypto-wallet-ecosystem",
-  "professional-digital-identity-and-networking-platform",
+  "enterprise-resource-planning",
+  "digital-bank-mellat",
   "digital-pathology-education-and-interactive-examination-platform",
   "hospitality-guest-experience-and-iptv-platform"
 ];
@@ -57,12 +57,14 @@ function readMarkdown(relativePath: string, locale: Locale = "en") {
 function rewriteLinks(markdown: string, locale: Locale) {
   const prefix = locale === "fa" ? "/fa" : "";
   return markdown
+    .replace(/\]\(fa\/skills\.md\)/g, "](/fa/skills)")
+    .replace(/\]\(linkedin\.md\)/g, `](https://github.com/sepaseh/career/blob/main/${locale === "fa" ? "fa/" : ""}linkedin.md)`)
     .replace(/\]\(experience\/([^)]+)\.md\)/g, `](${prefix}/experience/$1)`)
     .replace(/\]\(projects\/([^)]+)\.md\)/g, `](${prefix}/projects/$1)`)
     .replace(/\]\(\.\.\/experience\/([^)]+)\.md\)/g, `](${prefix}/experience/$1)`)
     .replace(/\]\(\.\.\/projects\/([^)]+)\.md\)/g, `](${prefix}/projects/$1)`)
     .replace(/\]\(about\.md\)/g, `](${prefix}/about)`)
-    .replace(/\]\(resume\.md\)/g, `](${prefix}/resume)`)
+    .replace(/\]\(resume(?:-software-engineer)?\.md\)/g, `](${prefix}/resume)`)
     .replace(/\]\((?:\.\.\/)?skills\.md\)/g, `](${prefix}/skills)`)
     .replace(/\]\((?:\.\.\/)?education\.md\)/g, `](${prefix}/education)`)
     .replace(/\]\((?:\.\.\/)?output\/pdf\/([^)]*)\)/g, "](/downloads/$1)");
@@ -166,7 +168,7 @@ export function getFeaturedProjects(locale: Locale = "en") {
     .filter((project): project is CareerEntry => Boolean(project));
 }
 
-export function getDocument(name: "about" | "resume" | "skills" | "education", locale: Locale = "en") {
+export function getDocument(name: "about" | "resume-software-engineer" | "skills" | "education", locale: Locale = "en") {
   const markdown = readMarkdown(`${name}.md`, locale);
   return {
     title: titleFrom(markdown),
