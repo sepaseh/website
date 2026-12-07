@@ -8,7 +8,7 @@ const fa = Astro.url.pathname.startsWith("/fa/") || Astro.url.pathname === "/fa"
 const prefix = fa ? "/fa" : "";
 const name = fa ? "مهدی سپاسه" : "Mahdi Sepaseh";
 const role = fa ? "مهندس ارشد نرم‌افزار" : "Senior Software Engineer";
-const { title = `${name} — ${role}`, description = fa ? "مهندس ارشد نرم‌افزار با تمرکز بر معماری فرانت‌اند، طراحی سیستم، رهبری فنی و مهندسی محصول." : "Senior software engineer focused on frontend architecture, system design, technical leadership, and product engineering.", canonicalPath = Astro.url.pathname } = Astro.props;
+const { title = `${name} — ${role}`, description = fa ? "مهندس ارشد نرم‌افزار با تمرکز بر مهندسی با کمک هوش مصنوعی، تحلیل نیازمندی‌ها و معماری فرانت‌اند." : "Senior software engineer focused on AI-assisted engineering, coding assistant workflows, requirements analysis, and frontend architecture.", canonicalPath = Astro.url.pathname } = Astro.props;
 const pageTitle = title.includes(name) ? title : `${title} — ${name}`;
 const canonicalUrl = new URL(canonicalPath, Astro.site);
 const otherPath = Astro.url.pathname.includes("404") ? (fa ? "/" : "/fa/") : fa ? Astro.url.pathname.replace(/^\/fa/, "") || "/" : `/fa${Astro.url.pathname === "/" ? "/" : Astro.url.pathname}`;
@@ -52,7 +52,7 @@ const navItems = [
     <main id="main-content"><slot /></main>
     <footer class="site-footer"><div class="shell footer-grid">
       <div><p class="footer-name">{name}</p><p>{role}</p></div>
-      <div class="footer-links"><a href="mailto:m.sepaseh@gmail.com">{fa ? "ایمیل" : "Email"}</a><a href="https://www.linkedin.com/in/sepaseh/" rel="me">LinkedIn</a><a href="https://github.com/sepaseh" rel="me">GitHub</a></div>
+      <div class="footer-links"><a href="mailto:m.sepaseh@gmail.com">{fa ? "ایمیل" : "Email"}</a><a href="https://www.linkedin.com/in/sepaseh/" rel="me">{fa ? "لینکدین" : "LinkedIn"}</a><a href="https://github.com/sepaseh" rel="me">{fa ? "گیت‌هاب" : "GitHub"}</a></div>
       <p class="footer-note">{fa ? "محتوا از " : "Content sourced from the "}<a href="https://github.com/sepaseh/career">{fa ? "مخزن مسیر حرفه‌ای" : "career repository"}</a>.</p>
     </div></footer>
   </body>

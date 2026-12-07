@@ -1,6 +1,7 @@
 ---
 const fa = Astro.url.pathname.startsWith("/fa");
 const prefix = fa ? "/fa" : "";
+import { displayNumber } from "@/lib/career";
 import type { CareerEntry } from "@/lib/career";
 
 type Props = {
@@ -12,7 +13,7 @@ const { project, index } = Astro.props;
 ---
 
 <article class="project-card">
-  <div class="card-index">{String(index + 1).padStart(2, "0")}</div>
+  <div class="card-index">{displayNumber(String(index + 1).padStart(2, "0"), fa ? "fa" : "en")}</div>
   <div>
     <h3><a href={`${prefix}/projects/${project.slug}`}>{project.title}</a></h3>
     <p>{project.description}</p>

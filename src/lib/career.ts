@@ -42,13 +42,18 @@ const projectOrder = [
 ];
 
 const featuredProjectSlugs = [
-  "multi-signature-crypto-wallet-ecosystem",
-  "professional-digital-identity-and-networking-platform",
+  "enterprise-resource-planning",
+  "digital-bank-mellat",
   "digital-pathology-education-and-interactive-examination-platform",
   "hospitality-guest-experience-and-iptv-platform"
 ];
 
 export type Locale = "en" | "fa";
+
+export function displayNumber(value: string | number, locale: Locale = "en") {
+  const text = String(value);
+  return locale === "fa" ? text.replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]) : text;
+}
 
 function readMarkdown(relativePath: string, locale: Locale = "en") {
   return readFileSync(path.join(contentRoot, locale === "fa" ? "fa" : "", relativePath), "utf8");
@@ -57,12 +62,14 @@ function readMarkdown(relativePath: string, locale: Locale = "en") {
 function rewriteLinks(markdown: string, locale: Locale) {
   const prefix = locale === "fa" ? "/fa" : "";
   return markdown
+    .replace(/\]\(fa\/skills\.md\)/g, "](/fa/skills)")
+    .replace(/\]\(linkedin\.md\)/g, `](https://github.com/sepaseh/career/blob/main/${locale === "fa" ? "fa/" : ""}linkedin.md)`)
     .replace(/\]\(experience\/([^)]+)\.md\)/g, `](${prefix}/experience/$1)`)
     .replace(/\]\(projects\/([^)]+)\.md\)/g, `](${prefix}/projects/$1)`)
     .replace(/\]\(\.\.\/experience\/([^)]+)\.md\)/g, `](${prefix}/experience/$1)`)
     .replace(/\]\(\.\.\/projects\/([^)]+)\.md\)/g, `](${prefix}/projects/$1)`)
     .replace(/\]\(about\.md\)/g, `](${prefix}/about)`)
-    .replace(/\]\(resume\.md\)/g, `](${prefix}/resume)`)
+    .replace(/\]\(resume(?:-software-engineer)?\.md\)/g, `](${prefix}/resume)`)
     .replace(/\]\((?:\.\.\/)?skills\.md\)/g, `](${prefix}/skills)`)
     .replace(/\]\((?:\.\.\/)?education\.md\)/g, `](${prefix}/education)`)
     .replace(/\]\((?:\.\.\/)?output\/pdf\/([^)]*)\)/g, "](/downloads/$1)");
@@ -71,7 +78,12 @@ function rewriteLinks(markdown: string, locale: Locale) {
 function render(markdown: string, locale: Locale) {
   return marked.parse(rewriteLinks(markdown, locale), {
     gfm: true,
-    breaks: false
+    breaks: false,
+    walkTokens(token) {
+      if (locale === "fa" && token.type === "text" && !/https?:\/\/|@/.test(token.text)) {
+        token.text = token.text.replace(/(?<![A-Za-z0-9])\d+(?![A-Za-z0-9])/g, number => displayNumber(number, locale));
+      }
+    }
   }) as string;
 }
 
@@ -132,7 +144,7 @@ function toEntry(directory: "experience" | "projects", slug: string, locale: Loc
     html: render(markdown, locale),
     role: fieldFrom(markdown, locale === "fa" ? "سمت" : "Role"),
     employmentType: fieldFrom(markdown, locale === "fa" ? "نوع همکاری" : "Employment Type"),
-    duration: fieldFrom(markdown, locale === "fa" ? "بازه زمانی" : "Duration"),
+    duration: displayNumber(fieldFrom(markdown, locale === "fa" ? "بازه زمانی" : "Duration") ?? "", locale),
     stack: stackFrom(markdown)
   };
 }
@@ -166,7 +178,7 @@ export function getFeaturedProjects(locale: Locale = "en") {
     .filter((project): project is CareerEntry => Boolean(project));
 }
 
-export function getDocument(name: "about" | "resume" | "skills" | "education", locale: Locale = "en") {
+export function getDocument(name: "about" | "resume-software-engineer" | "skills" | "education", locale: Locale = "en") {
   const markdown = readMarkdown(`${name}.md`, locale);
   return {
     title: titleFrom(markdown),

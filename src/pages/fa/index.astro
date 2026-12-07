@@ -3,7 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
 import ExperienceRow from "@/components/ExperienceRow.astro";
-import { getExperiences, getFeaturedProjects, getProjects } from "@/lib/career";
+import { displayNumber, getExperiences, getFeaturedProjects, getProjects } from "@/lib/career";
 
 const experiences = getExperiences("fa");
 const featuredProjects = getFeaturedProjects("fa");
@@ -12,13 +12,13 @@ const featuredProjects = getFeaturedProjects("fa");
 <BaseLayout>
   <section class="hero shell">
     <div class="hero-copy">
-      <p class="eyebrow">مهندس ارشد نرم‌افزار · مشهد، ایران</p>
+      <p class="eyebrow">مهندس ارشد نرم‌افزار | مهندسی با کمک هوش مصنوعی</p>
       <h1>
-        ساخت نرم‌افزار برای
-        <span>مسئله‌های واقعی.</span>
+        مهندسی نرم‌افزار با
+        <span>دستیار هوش مصنوعی.</span>
       </h1>
       <p class="hero-intro">
-        برنامه‌های وب، سیستم‌های فرانت‌اند و محصولات دیجیتال را طراحی و توسعه می‌دهم؛ با بیش از ۱۷ سال تجربه در تبدیل نیازمندی‌های پیچیده کسب‌وکار به نرم‌افزار قابل نگهداری.
+        نزدیک به دو دهه در توسعه نرم‌افزار، معماری فرانت‌اند و رهبری فنی تجربه دارم. در ادامهٔ این مسیر، دستیارهای کدنویسی هوش مصنوعی را وارد فرایند کارم کرده‌ام؛ از تحلیل نیازمندی‌ها تا پیاده‌سازی، تست و بازبینی کد.
       </p>
       <div class="hero-actions">
         <a class="button button-primary" href="/fa/projects">مشاهده پروژه‌ها</a>
@@ -35,20 +35,20 @@ const featuredProjects = getFeaturedProjects("fa");
       </div>
       <ol>
         <li>
-          <span>01</span>
+          <span>۰۱</span>
+          <strong>طراحی فرایند کار با دستیار کدنویسی</strong>
+        </li>
+        <li>
+          <span>۰۲</span>
+          <strong>تحلیل نیازمندی‌ها</strong>
+        </li>
+        <li>
+          <span>۰۳</span>
           <strong>معماری فرانت‌اند</strong>
         </li>
         <li>
-          <span>02</span>
-          <strong>طراحی سیستم</strong>
-        </li>
-        <li>
-          <span>03</span>
-          <strong>رهبری فنی</strong>
-        </li>
-        <li>
-          <span>04</span>
-          <strong>مهندسی محصول</strong>
+          <span>۰۴</span>
+          <strong>تست و بازبینی کد</strong>
         </li>
       </ol>
     </aside>
@@ -56,9 +56,9 @@ const featuredProjects = getFeaturedProjects("fa");
 
   <section class="stats-band">
     <div class="shell stats-grid">
-      <div><strong>17+</strong><span>سال تجربه در توسعه وب</span></div>
-      <div><strong>{experiences.length}</strong><span>تجربه حرفه‌ای</span></div>
-      <div><strong>{getProjects("fa").length}</strong><span>پروژه منتخب</span></div>
+      <div><strong><bdi dir="ltr">۱۸+</bdi></strong><span>تجربه در توسعه نرم‌افزار</span></div>
+      <div><strong>{displayNumber(experiences.length, "fa")}</strong><span>تجربه حرفه‌ای</span></div>
+      <div><strong>{displayNumber(getProjects("fa").length, "fa")}</strong><span>پروژه منتخب</span></div>
     </div>
   </section>
 
@@ -66,7 +66,7 @@ const featuredProjects = getFeaturedProjects("fa");
     <SectionHeading
       eyebrow="پروژه‌های منتخب"
       title="سیستم‌هایی متناسب با نیاز واقعی."
-      copy="منتخبی از محصولات در حوزه‌های بلاکچین، سلامت، هتلداری و شبکه‌سازی حرفه‌ای."
+      copy="منتخبی از کارها در برنامه‌ریزی منابع سازمانی، بانکداری دیجیتال، سلامت و هتلداری؛ از تحلیل نیازمندی‌ها و تحویل نرم‌افزار تا راهنمای کار با دستیارهای کدنویسی."
       actionHref="/fa/projects"
       actionLabel="همه پروژه‌ها"
     />
@@ -83,7 +83,7 @@ const featuredProjects = getFeaturedProjects("fa");
     <div class="shell">
       <SectionHeading
         eyebrow="تجربه‌ها"
-        title="از پیاده‌سازی تا معماری."
+        title="از پیاده‌سازی تا مهندسی با کمک هوش مصنوعی."
         copy="مسیری حرفه‌ای با توسعه عملی، شناخت مشتری، نگاه محصول و رهبری فنی."
         actionHref="/fa/experience"
         actionLabel="همه تجربه‌ها"
@@ -101,11 +101,11 @@ const featuredProjects = getFeaturedProjects("fa");
   <section class="principles shell">
     <div>
       <p class="eyebrow">رویکرد من</p>
-      <h2>سادگی یک تصمیم مهندسی است.</h2>
+      <h2>دانش هر پروژه، راهنمای کار بعدی.</h2>
     </div>
     <div class="principle-copy">
       <p>
-        از شناخت مسئله آغاز می‌کنم. هدف، نرم‌افزاری متناسب با محصول، تیم و کسب‌وکار است که بتواند همراه با هر سه تکامل پیدا کند.
+        نیازمندی‌ها و تصمیم‌های پروژه را در قالب راهنمای مخزن و دستورالعمل‌های قابل استفاده مجدد ثبت می‌کنم تا دستیارهای کدنویسی کد مرتبط را پیدا کنند، قواعد پروژه را رعایت کنند و تغییرات را با تست و بازبینی کد بررسی کنند.
       </p>
       <a class="text-link" href="/fa/about">درباره رویکرد من <span>↗</span></a>
     </div>

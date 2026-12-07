@@ -7,7 +7,7 @@ static site.
 
 The canonical content lives in
 [sepaseh/career](https://github.com/sepaseh/career). Before development and
-production builds, the site syncs Markdown content and both ATS resume PDFs.
+production builds, the site syncs Markdown content and the English and Persian Software Engineer resume PDFs.
 When the sibling `../career` checkout is available, it uses its latest working
 files; otherwise it downloads them from GitHub. English pages live at `/` and
 Persian pages at `/fa/`, with a page-preserving language switch, RTL layout, and
@@ -31,3 +31,6 @@ npm run dev
 ```sh
 npm run build
 ```
+
+The main resume at `/resume` and `/fa/resume` follows the AI-assisted
+software engineering focus.
